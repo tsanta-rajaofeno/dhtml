@@ -1,0 +1,97 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  height: 100dvh;
+  background-color: #202020;
+  overflow: hidden;
+}
+main{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+section{
+  position: absolute;
+  height: 455px;
+  width: 768px;
+  padding: .5em;
+  background-color: white;
+  box-shadow: 0 0 5px white;
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 1em;
+  transform-origin: top left;
+  transition: all .5s ease-in-out;
+}
+section h2{
+  position: absolute;
+  top: .3em;
+  left: .3em;
+  display: inline-block;
+  padding: .3em 1em;
+  width: 115px;
+  background-color: #202020;
+  color: white;
+  clip-path: path('M 0,5 Q 0,0 5,0 L 110,0 Q 115,0 115,5 Q 115,40 75,40 L 5,40 Q 0,40 0,35 Z');
+}
+section h3{
+  position: absolute;
+  left: 11.1em;
+  bottom: .3em;
+  width: 150px;
+  display: inline-block;
+  padding: .3em 1em;
+  background-color: #202020;
+  color: white;
+  text-align: center;
+  clip-path: path('M 0,32 Q 0,0 50,0 L 145,0 Q 150,0 150,5 L 150,27 Q 150,32 140,32 L 0,32 Z');
+}
+section img{
+  float: left;
+  width: 350px;
+  height: 440px;
+  clip-path: path('M 0,47 Q 0,43 5,43 L 80,43 Q 120,43 120,0 L 340,0 Q 350,0 350,10 L 350,405 L 250,405 Q 195,405 195,440 L 10,440 Q 0,440 0,430 Z');
+}
+section > div{
+  padding: 1em 0;
+}
+section div div{
+  position: absolute;
+  bottom: 1em;
+}
+section div div button{
+  padding: .5em 1em;
+  width: 160px;
+  border-radius: 10px;
+  font-weight: bold;
+  border: 2px solid #202020;
+}
+section div div button:last-child{
+  background-color: #202020;
+  color: white;
+}
+ul{
+  list-style: none;
+}
+section:nth-child(1){
+  z-index: 4;
+}
+section:nth-child(2){
+  z-index: 3;
+}
+section:nth-child(3){
+  z-index: 2;
+}
+section:nth-child(4){
+  z-index: 1;
+}
+.shrinked{
+  transform: scale(0);
+}

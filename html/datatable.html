@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="groupe 08" />
+    <meta name="description" content="Datatable" />
+    <link rel="stylesheet" href="../css/datatable.css" type="text/css" />
+
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> -->
+
+    <link
+      href="https://cdn.datatables.net/v/dt/dt-3.0.1/datatables.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <!-- Lien du datatable CSS -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Reférence pour JQuery -->
+
+    <script src="https://cdn.datatables.net/v/dt/dt-3.0.1/datatables.min.js"></script>
+    <!-- Lien du datatable JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script>
+    <!-- Bar Chart -->
+
+    <script type="text/javascript">
+      $(document).ready(function () {
+        $("#tableau").DataTable({
+          language: {
+            url: "https://cdn.datatables.net/plug-ins/2.0.1/i18n/fr-FR.json",
+          },
+        });
+      });
+    </script>
+    <!-- JQUERY pour le datatable -->
+
+    <title>Datatable</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <main>
+        <h3>DATATABLE</h3>
+
+        <div style="width: 500px">
+          <table id="tableau">
+            <thead>
+              <tr>
+                <th>Designation</th>
+                <th>Quantité</th>
+                <th>Prix (Ar)</th>
+                <th>Montant (Ar)</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <th>Riz</th>
+                <td>10</td>
+                <td id="prixRiz">4000</td>
+                <td>40000</td>
+              </tr>
+              <tr>
+                <th>Manioc</th>
+                <td>20</td>
+                <td id="prixMan">3000</td>
+                <td>60000</td>
+              </tr>
+              <tr>
+                <th>Sucre</th>
+                <td>50</td>
+                <td id="prixSuc">1000</td>
+                <td>50000</td>
+              </tr>
+              <tr>
+                <th>Patate</th>
+                <td>40</td>
+                <td id="prixPat">500</td>
+                <td>20000</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th>TOTAL</th>
+                <td>120</td>
+                <td id="prixTotal"></td>
+                <td>170000</td>
+              </tr>
+              <tr>
+                <td colspan="2">
+                  <p>Prix moyen: <tagname id="prixMoy"></tagname></p>
+                  <p>Prix minimal: <tagname id="prixMin"></tagname></p>
+                  <p>Prix maximal: <tagname id="prixMax"></tagname></p>
+                </td>
+                <td colspan="2" style="height: 120px; width: 270px">
+                  <canvas
+                    id="myChart"
+                    style="width: 100%; max-width: 700px"
+                  ></canvas>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </main>
+    </div>
+
+    <script src="../js/datatable.js"></script>
+  </body>
+</html>

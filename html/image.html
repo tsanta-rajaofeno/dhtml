@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/image.css">
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      <h1>Controlleur d'image</h1>
+      <div>
+        <section>
+          <h2>Commandes</h2>
+          <p>Utiliser les commandes ci-dessous pour modifier la taille de l'image</p>
+          <fieldset>
+            <label for="">Hauteur: </label><input id="height" type="range" min="120" max="180" value="120">
+          </fieldset>
+          <fieldset>
+            <label for="">Largeur: </label><input id="width" type="range" min="120" max="180" value="120">
+          </fieldset>
+        </section>
+        <section>
+          <h2>Prévisualisation</h2>
+          <div data-size="120 * 120 px">
+            <img src="../images/exemple.png" alt="" height="120px" width="120px" id="my_img">
+          </div>
+        </section>
+      </div>
+    </main>
+    <script>
+      const height = document.querySelector('#height')
+      const width = document.querySelector('#width')
+      const my_img = document.querySelector('#my_img')
+      const container = document.querySelector('section > div:has(img)')
+
+      function handleInput(){
+        let Vheight = height.value
+        let Vwidth = width.value
+        my_img.style.height = `${Vheight}px`
+        my_img.style.width = `${Vwidth}px`
+        container.dataset.size = `${Vheight} * ${Vwidth} px`
+      }
+
+      height.addEventListener('input', handleInput)
+      width.addEventListener('input', handleInput)
+    </script>
+  </body>
+</html>

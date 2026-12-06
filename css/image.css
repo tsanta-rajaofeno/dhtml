@@ -1,0 +1,83 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+main{
+    width: 768px;
+    height: 455px;
+    padding: 2em;
+    background-color: white;
+    box-shadow: 0 0 5px white;
+    border-radius: 10px;
+}
+main h1{
+    text-align: center;
+    color: rgb(155, 155, 200);
+}
+main > div{
+    margin-top: 2em;
+    display: flex;
+}
+main > div section{
+    flex: 1;
+    justify-items: center;
+    text-align: center;
+}
+main > div section * {
+    margin: 1em;
+}
+fieldset{
+    display: flex;
+    align-items: center;
+    box-shadow: 5px 5px rgba(0, 0, 0, .5);
+    border-radius: 5px;
+    transition: all .2s ease-in-out;
+}
+fieldset:hover{
+    transform: translateX(-5px) translateY(-5px);
+    box-shadow: 10px 10px rgba(0, 0, 0, .2);
+}
+label{
+    font-weight: bolder;
+}
+section h2{
+    color: rgb(50, 50, 100);
+}
+section > div:has(img){
+    position: relative;
+    height: 180px;
+    width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(100, 100, 100, .15);
+    border: 2px dashed rgb(100, 100, 150);
+    border-radius: 10px;
+}
+section > div:has(img)::before{
+    position: absolute;
+    top: -12px;
+    right: -50px;
+    content: attr(data-size);
+    height: 25px;
+    width: 100px;
+    background-color: rgb(40, 40, 50);
+    border: 2px solid gray;
+    color: #bbb;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+img{
+    border-radius: 10px;
+}
+body:has(input:active) section > div:has(img)::before{
+    display: flex;
+}
